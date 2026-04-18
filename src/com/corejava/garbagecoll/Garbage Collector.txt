@@ -1,0 +1,34 @@
+****************Grabage Collector****************
+=>In java programmer is responsible only for creation of new object and his not responsible for destruction of objects.
+=>Sun people provided "garbage collector" which is always running in the background for destruction at useless objects.
+=>Hence the main objective of GC is to destroy useless objects.
+=>Once we made an object eligible for GC it may not be destroyed immediately by the GC.
+=>But when exactly JVM runs GC we can't expert it is vendor dependent.We can request jvm to run garbage collector programmatically, but whether jvm 
+accept our request or not there is no guaranty. But most of the times JVM will accept our request.
+
+The following are various ways for requesting jvm to run GC::-
+------------------------------------------------------------
+a)By System class: System class contains a static method GC for this purpose. Example: System.gc(); 
+b)By Runtime class: 
+=>A java application can communicate with jvm by using Runtime object. 
+=>Runtime class is a singleton class present in java.lang. Package.
+=>We can create Runtime object by using factory method getRuntime().
+Example: 
+Runtime r=Runtime.getRuntime(); 
+Once we got Runtime object we can call the following methods on that object.
+freeMemory(): returns the free memory present in the heap.
+totalMemory(): returns total memory of the heap.
+gc(): for requesting jvm to run gc. 
+
+**************Finalization****************
+=>finalization in Java allows an object to perform cleanup operations before it is garbage collected. 
+=>This is achieved by overriding the finalize() method from the Object class.
+=>However, finalization is now deprecated in Java 9 and removed in Java 18 due to its unpredictability and inefficiency.
+
+methods of Finalization::-
+syntax: protected void finalize() throws Throwable
+ 
+=>It is called by the Garbage Collector on an object when it determines there are no more references to the object.
+=>Used for resource cleanup (e.g., closing files, network connections, releasing memory from native code, etc.).
+=>Rarely used in modern Java programming due to alternatives like try-with-resources.
+=>The JVM invokes the finalize() method on an object before the object is garbage collected.

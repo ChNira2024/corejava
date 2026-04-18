@@ -1,0 +1,392 @@
+/*
+Multitasking: Executing several tasks simultaneously is the concept of multitasking. 
+There are two types of multitasking's. 
+1. Process based multitasking.
+2. Thread based multitasking.
+Process based multitasking::-Executing several tasks simultaneously where each task is a separate independent process such type of multitasking is called 
+                              process based multitasking.
+Thread based multitasking::-Executing several tasks simultaneously where each task is a separate independent part of the same program, is called Thread 
+                            based multitasking.And each independent part is called a "Thread". 
+
+Q)How many ways we can create a Thread ?
+The ways to define instantiate and start a new Thread:
+1. By extending Thread class.
+2. By implementing Runnable interface.
+
+
+Q)What is Thread Scheduler and its use?
+=>The Thread Scheduler in Java is part of the Java Virtual Machine (JVM) that determines which thread will run when multiple threads are ready to execute. 
+=>It manages thread execution based on factors such as thread priority, availability of resources, and the state of the threads.
+=>The scheduler only works with threads in the Runnable state. Threads that are in other states (e.g., Blocked, Waiting) are not considered for execution.
+=>Higher-priority threads are given preference by the scheduler. Priorities can be set using:
+
+Q)Difference between t.start() and t.run() methods.
+=>In the case of t.start() a new Thread will be created which is responsible for the execution of run() method.
+=>But in the case of t.run() no new Thread will be created and run() method will be executed just like a normal method by the main Thread.
+=>If we are not overriding run() method then Thread class run() method will be executed which has empty implementation and hence we won't get any output.
+it is highly recommended to override run() method. Otherwise don't go for multithreading concept.
+=>We can overload run() method but Thread class start() method always invokes no argument run() method the other overload run() methods we have to call 
+explicitly then only it will be executed just like normal method.
+=>If we override start() method then our start() method will be executed just like a normal method call and no new Thread will be started. 
+: It is never recommended to override start() method.
+
+Q)Life cycle of Thread ?
+=>Once we created a Thread object then the Thread is said to be in new state or born state.
+=>Once we call start() method then the Thread will be entered into Ready or Runnable state.
+=>If Thread Scheduler allocates CPU then the Thread will be entered into running state.
+=>Once run() method completes then the Thread will entered into dead state.
+
+=>After starting a Thread we are not allowed to restart the same Thread once again otherwise we will get runtime exception saying "IllegalThreadStateException". 
+
+***Defining a Thread by implementing Runnable interface:***
+=>We can define a Thread even by implementing Runnable interface also.Runnable interface present in java.lang.pkg and contains only one method run(). 
+class MyThread extends Thread {
+    @Override
+    public void run() {
+        System.out.println("Thread is running... (Extending Thread)");
+    }
+}
+
+public class ThreadExample {
+    public static void main(String[] args) {
+        MyThread t1 = new MyThread();
+        t1.start(); // Start the thread
+    }
+}
+=>pros:Simple and easy to implement.
+=>cons: Cannot extend any other class (since Java does not support multiple inheritance).
+------------------------------Runnable interface-----------------------------
+class MyRunnable implements Runnable {
+    @Override
+    public void run() {
+        System.out.println("Thread is running... (Implementing Runnable)");
+    }
+}
+
+public class RunnableExample {
+    public static void main(String[] args) {
+        Thread t2 = new Thread(new MyRunnable());
+        t2.start();
+    }
+}
+=>pros:Allows multiple inheritance (since a class can implement multiple interfaces).More flexible than extending Thread.
+=>cons:Requires passing a Runnable object to a Thread instance.
+----------------------------using inner class-------------------
+public class AnonymousThreadExample 
+{
+    public static void main(String[] args) 
+	{
+        Thread t3 = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                System.out.println("Thread is running... (Anonymous Inner Class)");
+            }
+        });
+        t3.start();
+    }
+}
+--------------
+public class AnonymousThreadExample 
+{
+    public static void main(String[] args) 
+	{
+        Runnable r = new Runnable() 
+		{
+            @Override
+            public void run() 
+			{
+                System.out.println("Thread is running... (Anonymous Inner Class)");
+            }
+        };
+
+        System.out.println("Anonymous Inner Class Name: " + r.getClass().getName());
+
+        Thread t3 = new Thread(r);
+        t3.start();
+    }
+}
+output:::
+Anonymous Inner Class Name: AnonymousThreadExample$1
+Thread is running... (Anonymous Inner Class)
+
+-------------------using lambda exp--------------------
+public class LambdaThreadExample {
+    public static void main(String[] args) {
+        Thread t4 = new Thread(() -> System.out.println("Thread is running... (Lambda Expression)"));
+        t4.start();
+    }
+}
+
+*****Getting and setting name of a Thread*****
+=>Every Thread in java has some name it may be provided explicitly by the programmer or automatically generated by JVM.
+=>Thread class defines the following methods to get and set name of a Thread.
+Methods: 
+1. public final String getName()
+2. public final void setName(String name)
+public static void main(String[] args)
+{
+System.out.println(Thread.currentThread().getName());//main
+MyThread t=new MyThread();
+System.out.println(t.getName());//Thread-0
+Thread.currentThread().setName("Bhaskar Thread");
+System.out.println(Thread.currentThread().getName());//Bhaskar 
+Thread
+}
+
+****THread Priorities****
+=> Every Thread in java has some priority it may be default priority generated by JVM (or) explicitly provided by the programmer.
+=>The valid range of Thread priorities is 1 to 10[but not 0 to 10] where 1 is the least priority and 10 is highest priority.
+=>Thread class defines the following constants to represent some standard priorities. 
+1. Thread. MIN_PRIORITY----------1
+2. Thread. MAX_PRIORITY----------10
+3. Thread. NORM_PRIORITY--------5
+=>There are no constants like Thread.LOW_PRIORITY, Thread.HIGH_PRIORITY
+=>public final int getPriority() and public final void setPriority(int newPriority);//the allowed values are 1 to 10
+
+****Default Priorities****
+The default priority only for the main Thread is 5. But for all the remaining Threads the default priority will be inheriting from parent to child. 
+That is whatever the priority parent has by default the same priority will be for the child also.
+System.out.println(Thread.currentThread().getPriority());//5
+Thread.currentThread().setPriority(9);
+MyThread t=new MyThread();
+System.out.println(t.getPriority());//9
+
+*******The Methods to Prevent a Thread from Execution:*******
+We can prevent(stop) a Thread execution by using the following methods. 
+1. yield();
+2. join();
+3. sleep();
+
+yield():
+1. The yield() method in Java is a static method of the Thread class that allow "to pause current executing Thread for giving the chance of remaining waiting Threads of same priority".
+2. If all waiting Threads have the low priority or if there is no waiting Threads then the same Thread will be continued its execution.
+3. If several waiting Threads with same priority available then we can't expect exact which Thread will get chance for execution.
+4. The Thread which is yielded when it get chance once again for execution is depends on mercy of the Thread scheduler.
+5. public static native void yield();
+syntax: public static void Thread.yield();
+
+join():
+=>The join() method in Java is a part of the Thread class and is used to pause the execution of the current thread until the thread on which join() was called has finished executing.
+=>If a Thread wants to wait until completing some other Thread then we should go for join() method.
+=>If a Thread t1 executes t2.join() then t1 should go for waiting state until completing t2.
+=>Overloaded Methods: There are three versions of the join() method:
+1. public final void join()throws InterruptedException
+2. public final void join(long ms) throws InterruptedException
+3. public final void join(long ms,int ns) throws InterruptedException
+
+sleep():
+=>The sleep() method in Java is a static method of the Thread class used to pause the execution of the current thread for a specified amount of time.
+=>While the thread is in the sleeping state, it doesn’t perform any actions.
+syntax: public static void sleep(long millis) throws InterruptedException
+syntax: public static void sleep(long millis, int nanos) throws InterruptedException
+
+
+interupt()::-
+=============
+=>The interrupt() method in Java is used to signal a thread to stop its current operation. 
+=>It does not forcibly terminate the thread; rather, it sets the thread's interrupt status, which can be checked or acted upon by the thread itself.
+
+How interrupt() Works::-
+Interrupt a Sleeping or Waiting Thread:
+=>If the thread is in a WAITING, TIMED_WAITING, or SLEEPING state, calling interrupt() will throw an InterruptedException. 
+=>This is the primary way to interrupt a thread that is blocked.
+
+Interrupting Running Threads:-
+=>For running threads, interrupt() sets the interrupted flag, which must be manually checked by the thread using Thread.interrupted() or isInterrupted().
+
+
+*****Object Lock and Class Level Lock *********
+Q)what is class level lock and object lock in java?
+In Java, synchronization is used to control access to shared resources by multiple threads. 
+There are two types of locks that can be used to achieve synchronization: object-level locks and class-level locks.
+
+Object-Level Lock::-
+1.Every object in Java has a unique lock. If a thread wants to execute a synchronized instance method, it requires an object-level lock.
+2.Once a thread acquires the object-level lock, it is allowed to execute any synchronized instance method of that object.
+3.While a thread is executing any synchronized instance method, other threads are not allowed to execute any synchronized instance method on the same object.
+4.However, other threads can execute normal instance methods, static methods, and static synchronized methods on the same object.
+
+
+Class level lock::-
+1. Every class in java has a unique lock. If a Thread wants to execute a static synchronized method then it required class level lock.
+2. Once a Thread got class level lock then it is allow to execute any static synchronized method of that class.
+3. While a Thread executing any static synchronized method the remaining Threads are not allow to execute any static synchronized method of that class simultaneously.
+4. But remaining Threads are allowed to execute normal synchronized methods,normal static methods, and normal instance methods simultaneously
+
+******Inter thread Communication******
+=>Inter-thread communication in Java is a mechanism that allows threads to communicate with each other and coordinate their actions.
+primarily by sharing information about their states.
+=>This is particularly useful in scenarios where multiple threads need to work together to complete a task. 
+=>Java provides several methods for inter-thread communication, primarily through the Object class's wait(), notify(), and notifyAll() methods.
+
+Key Methods for Inter-Thread Communication::-
+These methods belong to the Object class and must be used within synchronized blocks or methods: wait(),notify(),notifyAll()
+wait(): Causes the current thread to wait until another thread invokes the notify() or notifyAll() method on the same object.
+notify(): Wakes up a single thread that is waiting on the object's monitor.
+notifyAll(): Wakes up all threads that are waiting on the object's monitor.
+
+*********difference between notify() and notifyAll() in java**********
+=>In Java, both notify() and notifyAll() are methods used for inter-thread communication, specifically for waking up threads that are waiting on an object's 
+monitor. However, they have different behaviors and use cases.
+
+notify() :-
+=>Wakes up one randomly selected thread from the set of threads that are waiting on the monitor of the object.
+=>Limitation: If multiple threads are waiting, the thread scheduler selects one of them to wake up.
+=>Use: It is used when you are certain that only one thread needs to be woken up to continue execution.
+
+notifyAll() :-
+=>Wakes up all threads that are waiting on the monitor of the object.
+=>Limitation: All waiting threads are awakened, but they must compete for the monitor lock. 
+			  Only one thread will proceed, and the others will continue waiting until they can acquire the lock.
+=>Use: It is used when you want all waiting threads to have a chance to proceed.
+		Suitable when multiple threads need to be notified to proceed with their execution.
+
+***************Deadlock*************
+Q)Deadlock in Java ?
+A deadlock in Java occurs when two or more threads are blocked forever, waiting for each other to release locks. 
+This happens in a multithreaded application when threads acquire locks in different orders and depend on resources held by each other.
+=>If 2 Threads are waiting for each other forever(without end) to release locks such type of situation(infinite waiting) is called dead lock.
+=>Synchronized keyword is the cause for deadlock hence whenever we are using synchronized keyword we have to take special care.
+
+Q)Daemon Thread in Java ?
+A daemon thread is a special type of thread in Java that runs in the background to provide support to user threads or perform background tasks. 
+These threads do not prevent the JVM from exiting when all user threads are complete.
+
+*******************ThreadGroup**************************
+Q)ThreadGroup in java ?
+The ThreadGroup class in Java is part of the java.lang package and is used to manage a group of threads as a single unit. 
+It allows you to group related threads and perform actions like interrupting, suspending, or resuming all threads in the group collectively.
+
+Key Features of ThreadGroup::-
+=>Thread Management: You can perform operations like interrupting, suspending, or resuming all threads in a group.
+=>Deprecated Methods:Some methods like stop(), suspend(), and resume() are deprecated due to safety concerns.
+
+Q)ThreadGroup Constructor in java?
+ThreadGroup(String name): Creates a new ThreadGroup with the given name and the current thread's thread group as its parent.
+ThreadGroup(ThreadGroup parent, String name): Creates a new ThreadGroup with a specified parent and name.Same as child.
+
+Q)ThreadGroup methods in java?
+Important Methods
+int activeCount(): Returns the number of active threads in the group.
+int activeGroupCount(): Returns the number of active subgroups in the group.
+void destroy(): Destroys the thread group, provided it has no active threads or subgroups.
+void list(): Prints information about the thread group to the console.
+boolean isDaemon(): Checks if the thread group is a daemon group.
+void setDaemon(boolean daemon): Marks the thread group as a daemon.
+void interrupt(): Interrupts all threads in the group.
+
+Note of ThreadGroup :
+ In Java Every Thread belongs to Some Group. 
+ Every ThreadGroup is the Child Group of System Group either Directly OR Indirectly. Hence SystemGroup Acts as Root for all ThreadGroup’s in Java.
+ System ThreadGroup Represents System Level Threads Like ReferenceHandler,SignalDispatcher, Finalizer, AttachListener Etc.
+
+Important Methods of ThreadGroup Class:
+1) String getName();Returns Name of the ThreadGroup.
+2) intgetMaxPriority();Returns the Maximum Priority of ThreadGroup.
+3) void setMaxPriority(); 
+ To Set Maximum Priority of ThreadGroup. 
+ The Default Maximum Priority is 10.
+ Threads in the ThreadGroup that Already have Higher Priority, Not effected but Newly Added Threads this MaxPriority is Applicable.
+
+classThreadGroupDemo 
+{
+	public static void main(String[] args) 
+	{
+	ThreadGroup g1 = new ThreadGroup("tg");
+	Thread t1 = new Thread(g1, "Thread 1");
+	Thread t2 = new Thread(g1, "Thread 2");
+	g1.setMaxPriority(3);
+	Thread t3 = new Thread(g1, "Thread 3");
+	System.out.println(t1.getPriority()); 5
+	System.out.println(t2.getPriority()); 5
+	System.out.println(t3.getPriority()); 3
+	}
+}
+4) ThreadGroupgetParent(): Returns Parent Group of Current ThreadGroup.
+5) void list(): It Prints Information about ThreadGroup to the Console.
+6) intactiveCount(): Returns Number of Active Threads Present in the ThreadGroup.
+7) intactiveGroupCount(): It Returns Number of Active ThreadGroups Present in the Current ThreadGroup.
+8) int enumerate(Thread[] t): To Copy All Active Threads of this Group into provided Thread Array. In this Case SubThreadGroup Threads also will be Considered.
+9) int enumerate(ThreadGroup[] g): To Copy All Active SubThreadGroups into ThreadGroupArray.
+10) booleanisDaemon():
+11) void setDaemon(boolean b):
+12) void interrupt(): To Interrupt All Threads Present in the ThreadGroup.
+13) void destroy(): To Destroy ThreadGroup and its SubThreadGroups.
+
+classMyThread extends Thread 
+{
+	MyThread(ThreadGroup g, String name) 
+	{
+	super(g, name);
+	}
+	public void run() 
+	{
+	System.out.println("Child Thread");
+	try {
+	Thread.sleep(2000);
+	 }
+	catch (InterruptedException e) {}
+	}
+}
+classThreadGroupDemo 
+{
+	public static void main(String[] args) throws InterruptedException 
+	{
+	ThreadGrouppg = new ThreadGroup("Parent Group");
+	ThreadGroup cg = new ThreadGroup(pg, "Child Group");
+	MyThread t1 = new MyThread(pg, "Child Thread 1");
+	MyThread t2 = new MyThread(pg, "Child Thread 2");
+	t1.start();
+	t2.start();
+	System.out.println(pg.activeCount());
+	System.out.println(pg.activeGroupCount());
+	pg.list();
+	Thread.sleep(5000);
+	System.out.println(pg.activeCount());
+	pg.list();
+	}
+}
+
+output::-
+2
+1
+java.lang.ThreadGroup[name=Parent Group,maxpri=10]
+Thread[Child Thread 1,5,Parent Group]
+Thread[Child Thread 2,5,Parent Group]
+java.lang.ThreadGroup[name=Child Group,maxpri=10]
+Child Thread
+Child Thread
+0
+java.lang.ThreadGroup[name=Parent Group,maxpri=10]
+java.lang.ThreadGroup[name=Child Group,maxpri=10]
+
+
+**********************ThreadLocal*************************
+
+
+******************Thread Pools************
+=>Creating a New Thread for Every Job May Creat Performance and Memory Problems.
+=>To Overcome this we should go for Thread Pool Concept.
+=>Thread Pool is a Pool of Already Created Threads Ready to do Our Job.
+=>Java 1.5 Version Introduces Thread Pool Framework to Implement Thread Pools.
+=>Thread Pool Framework is Also Known as Executor Framework.
+=>We can Create a Thread Pool as follows ExecutorService service = Executors.newFixedThreadPool(3);//Our Choice
+=>We can Submit a Runnable Job by using submit().service.submit(job);
+=> We can ShutdownExecutiorService by using shutdown().service.shutdown();
+
+Benefits of Thread Pool
+Improved performance by reusing threads.
+Reduces the overhead of thread creation.
+Manages the number of concurrent threads to avoid resource exhaustion.
+
+****************Callable and Future:********************
+=> In the Case of Runnable Job Thread won’t Return anything.
+=>If a Thread is required to Return Some Result after Execution then we should go for Callable.
+=> Callable Interface contains Only One Method public Object call() throws Exception.
+=>If we Submit a Callable Object to Executor then the Framework Returns an Object of Type java.util.concurrent.Future
+=>The Future Object can be Used to Retrieve the Result from Callable Job.
+
+
+
+
+*/

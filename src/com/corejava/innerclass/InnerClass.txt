@@ -1,0 +1,72 @@
+/*
+****************Inner Class************
+=>Sometimes we can declare a class inside another class such type of classes are called inner classes.
+=>Sun people introduced inner classes in 1.1 version as part of "EventHandling" to resolve GUI bugs.
+=> But because of powerful features and benefits of inner classes slowly the programmers starts using in regular coding also.
+=> Without existing one type of object if there is no chance of existing another type of object then we should go for inner classes.
+
+Example:Without existing University object there is no chance of existing Department object hence we have to define Department class inside University class.
+
+=>Based on the purpose and position of declaration all inner classes are divided into 4 types.
+They are: 
+1. Normal or Regular inner classes
+2. Method Local inner classes
+3. Anonymous inner classes
+4. Static nested classes
+
+Normal or Regular Inner Class ::-
+----------------------
+=>A regular inner class is tied to an instance of the enclosing (outer) class.
+=>To create an object of the inner class, an instance of the outer class is required.
+=>The inner class can access all members (static,non-tatic,including private) of the outer class.
+=>Regular inner classes are declared without the static keyword.
+=>Accessing Inner Class Code from the Static Area of Outer Class.
+=>Accessing Inner Class Code from the Instance Area of Outer Class.
+=>Accessing Inner Class Code from Outside the Outer Class.
+=>Within the inner class "this" always refers current inner class object. To refer current outer class object we have to use "outer class name.this".
+
+Method local inner classes:-
+---------------------------
+=>Sometimes we can declare a class inside a method such type of inner classes are called method local inner classes.
+=>The main objective of method local inner class is to define method specific repeatedly required functionality.
+=>Method Local inner classes are best suitable to meet nested method requirement.
+=>We can access method local inner class only within the method where we declared it. That is from outside of the method we can't access. As the scope of 
+method local inner classes is very less, this type of inner classes are most rarely used type of inner classes.
+=>If we are declaring inner class inside instance method then we can access both static and non static members of outer class directly.
+=>But if we are declaring inner class inside static method then we can access only static members of outer class directly and we can't access instance members directly
+
+Anonymous inner classes:-
+---------------------------
+=>Sometimes we can declare inner class without name such type of inner classes are called anonymous inner classes.
+=>The main objective of anonymous inner classes is "just for instant use".
+=>There are 3 types of anonymous inner classes 
+1. Anonymous inner class that extends a class.
+2. Anonymous inner class that implements an interface.
+3. Anonymous inner class that defined inside method arguments.
+
+note:Inside Anonymous inner classes we can take or declare new methods but outside of anonymous inner classes we can't call these methods directly because 
+we are depending on parent reference.[parent reference can be used to hold child class object but by using that reference we can't call child specific methods]
+see example:AnonymousInnerClass_NewMethod.java
+
+*****Difference between general class and anonymous inner classes:*****
+=>A general class can implement any no. Of interfaces at a time.But anonymous inner class can implement only one interface at a time.
+=>A general class can extends a class and can implement an interface simultaneously.But anonymous inner class can extends a class or can implements 
+an interface but not both simultaneously.
+=>In normal Java class we can write constructor because we know name of the class.But in anonymous inner class we can't write constructor because 
+anonymous inner class not having any name.
+
+Static nested classes:-
+-------------------------
+=>Sometimes we can declare inner classes with static modifier such type of inner classes are called static nested classes.
+=>A static inner class can access only the static members of the outer class directly without creating an instance of the outer class.
+=>but static inner class needs an instance of the outer class to access non-static members.
+
+
+
+
+
+
+
+
+
+*/

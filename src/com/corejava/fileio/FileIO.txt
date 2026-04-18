@@ -1,0 +1,137 @@
+File class constructors:
+
+Creates a java File object that represents name of the file
+1. File f=new File(String name); 
+
+Creates a java File object that represents name of the file or directory in current working directory.
+2. File f=new File(String subdirname,String name);
+
+Creates a File object that represents name of the file or directory present in specified sub director
+3. File f=new File(File subdir,String name);
+
+Import methods of file class:
+1. boolean exists();Returns true if the physical file or directory available.
+2. boolean createNewFile(); This method 1st checks whether the physical file is already available or not if it is already available then this method simply 
+returns false without creating any physical file.If this file is not already available then it will create a new file and returns true
+3. boolean mkdir();This method 1st checks whether the directory is already available or not if it is already available then this method simply 
+returns false without creating any directory.If this directory is not already available then it will create a new directory and returns true
+4. boolean isFile();Returns true if the File object represents a physical file.
+5. boolean isDirectory();Returns true if the File object represents a directory.
+6. String[] list();It returns the names of all files and subdirectories present in the specified directory.
+7. long length(); Returns the no of characters present in the file.
+8. boolean delete(); To delete a file or directory.
+
+-------------------FileWriter concept-----------------------------------------
+FileWriter: By using FileWriter object we can write character data to the file. 
+
+FileWriter class Constructors:
+FileWriter fw=new FileWriter(String name);
+FileWriter fw=new FileWriter(File f);
+The above 2 constructors meant for overriding.
+
+Instead of overriding if we want append operation then we should go for the following 2 constructors.
+FileWriter fw=new FileWriter(String name,boolean append);
+FileWriter fw=new FileWriter(File f,boolean append);
+
+note: If the specified physical file is not already available then these constructors will create that file.
+
+Methods of FileWriter class:
+1. write(int ch);To write a single character to the file.
+2. write(char[] ch);To write an array of characters to the file.
+3. write(String s);To write a String to the file.
+4. flush();To give the guarantee the total data include last character also written to the file.
+5. close();To close the stream.
+
+---------------------FileReader concept-------------------------------------------------------------
+
+FileReader: By using FileReader object we can read character data from the file. 
+
+FileReader class Constructors:
+FileReader fr = new FileReader(String name); 
+FileReader fr = new FileReader (File f); 
+
+Instead of overriding if we want append operation then we should go for the following 2 constructors.
+FileWriterfw=new FileWriter(String name,boolean append);
+FileWriterfw=new FileWriter(File f,boolean append);
+
+note: If the specified physical file is not already available then these constructors will create that file.
+
+Methods of FileWriter class:
+1. int read();It attempts to read next character from the file and return its Unicode value. If the next character is not available then we will get -1. 
+2. int i=fr.read();
+3. System.out.println((char)i);As this method returns unicodevalue , while printing we have to perform type casting. 
+4. int read(char[] ch); It attempts to read enough characters from the file into char[] array and returns 
+   the no of characters copied from the file into char[] array. 
+5. File f=new File("abc.txt");
+6. Char[] ch=new Char[(int)f.length()];
+7. void close();
+
+NOTE::-
+1. While writing data by FileWriter compulsory we should insert line separator(\n) manually which is a bigger headache to the programmer.
+2. While reading data by FileReader we have to read character by character instead of line by line which is not convenient to the programmer.
+3. To overcome these limitations we should go for BufferedWriter and BufferedReader concepts.
+
+-----------------------------------BufferedWriter concept-------------------------------------------------------------
+BufferedWriter: By using BufferedWriter object we can write character data to the file. 
+
+BufferedWriter class Constructors:-
+BufferedWriter bw = new BufferedWriter(writer w);
+BufferedWriter bw = new BufferedWriter(writer w,int buffersize); 
+
+Note:BufferedWriter never communicates directly with the file it should communicates via some writer object.
+
+Methods of BufferedWriter:
+1. write(intch);
+2. write(char[] ch);
+3. write(String s);
+4. flush();
+5. close();
+6. newline(); Inserting a new line character to the file
+
+-------------------------------BufferedReader concept------------------------------------------------------------
+BufferedReader: This is the most enhanced(better) Reader to read character data from the file. 
+
+BufferedReader class Constructors:
+BufferedReaderbr=new BufferedReader(Reader r);
+BufferedReaderbr=new BufferedReader(Reader r,intbuffersize); 
+
+Note:BufferedReadercan not communicate directly with the File it should communicate via some Reader object.
+The main advantage of BufferedReader over FileReader is we can read data line by line instead of character by character.
+
+Methods of BufferedReader:
+1. int read();
+2. int read(char[] ch);
+3. String readLine(); It attempts to read next line and return it , from the File. if the next line is not available then this method returns null.
+4. void close();
+----------------------------------------------------------------------------------------------
+PrintWriter:
+=> This is the most enhanced Writer to write text data to the file.
+=>By using FileWriter and BufferedWriter we can write only character data to the File but by using PrintWriter we can write any type of data to the File.
+
+PrinterWriter class Constructors:
+PrintWriter pw=new PrintWriter(String name);
+PrintWriter pw=new PrintWriter(File f);
+PrintWriter pw=new PrintWriter(Writer w); 
+
+Methods of PrintWriter:
+1. write(intch);
+2. write (char[] ch);
+3. write(String s);
+4. flush();
+5. close();
+6. print(char ch);
+7. print (int i);
+8. print (double d);
+9. print (boolean b);
+10. print (String s);
+11. println(char ch);
+12. println (int i);
+13. println(double d);
+14. println(boolean b);
+15. println(String s);
+
+
+
+
+
+

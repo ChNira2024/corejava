@@ -1,0 +1,78 @@
+************Serialization & Deserialization************
+Serialization and deserialization in Java are processes used to convert an object's state to a byte stream and vice versa. 
+This is useful for saving an object's state to a file, sending it over a network, or storing it in a database.
+
+Serialization::-
+=>Serialization is the process of converting an object's state into a byte stream. 
+=>This byte stream can then be saved to a file, sent over a network, or stored in a database.
+=>To serialize an object, the class must implement the Serializable interface.Serializable is a marker interface (it has no methods).
+=>A unique identifier for serialized classes.
+=>Using "ObjectOutputStream" to write the serialized object to an output stream(to file).
+=>Fields marked as transient are not serialized.
+=>NotSerializableException: Thrown if an object is not Serializable
+
+DeSerialization::-
+=>Deserialization is the process of converting a byte stream back into an object's state.
+=>This allows you to restore the object's state from a file, network, or database.
+=>To serialize an object, the class must implement the Serializable interface.Serializable is a marker interface (it has no methods).
+=>Using "ObjectIutputStream" Used to read the serialized object from an input stream(from file)..
+=>NotSerializableException: Thrown if an object is not Serializable
+
+************Custom Serialization**************
+=>Before serialization Person object can provide proper name and age. But after Deserialization Person object can provide only name not age. 
+=>This is due to declaring age as transient. Hence doing default serialization there may be a chance of loss of information due to transient keyword.
+=>We can recover this loss of information by using customized serialization.
+=>We can implements customized serialization by using the following two custom methods::-
+1. private void writeObject(ObjectOutputStream os) throws Exception...
+2. private void readObject(ObjectInputStream is) throws Exception...
+
+Example: CustomSerializationDeSerializationDemo.java
+
+*****************Serialization with respect to inheritance :*****************
+1.Parent Class Implements Serializable:-
+=>If a parent class implements Serializable, then all its subclasses are automatically serializable. 
+=>This is because serialization is a marker interface, and the subclass inherits this behavior.
+
+2.Parent Class Does Not Implement Serializable:-
+=>Even though parent class does not implements Serializable, we can serialize child object if child class implements Serializable interface.
+=>At the time of serialization JVM ignores the values of instance variables which are coming from non Serializable parent and  saves default 
+values for those variables to the file..
+=>At the time of Deserialization JVM checks whether any parent class is non Serializable or not. If any parent class is nonSerializable JVM creates a separate 
+object for every non Serializable parent and shares its instance variables to the current object.
+=>To create an object for non-serializable parent JVM always calls no-arg constructor(default constructor),if not present then will get runtime 
+exception "InvalidClassException" .
+=>If non-serializable parent is abstract class then just instance control flow will be performed and share it's instance variable to the current object.
+
+********************Externalization(1.1v)*********************
+=>Externalization is an alternative to Serialization in Java.
+1. In default serialization every thing takes care by JVM and programmer doesn't have any control.
+2. In serialization total object will be saved always and it is not possible to save part of the object , which creates performence problems at certain point.
+3. To overcome these problems we should go for externalization where every thing takes care by programmer and JVM doesn't have any control.
+4. The main advantage of externalization over serialization is we can save either total object or part of the object based on our requirement.
+5. To provide Externalizable ability for any object compulsory the corresponding class should implements externalizable interface.
+6. Externalizable interface is child interface of serializable interface.
+
+Methods in InterfaceExternalizable::-
+----------------------------------
+a)public void writeExternal(ObjectOutput out) throws IOException
+This method will be executed automaticcay at the time of Serialization with in this method , we have to write code to save required variables to the file .
+b)public void readExternal(ObjectInput in) throws IOException
+This method will be executed automatically at the time of deserialization with in this method , we have to write code to save read required variable from 
+file and assign to the current object .At the time of deserialization Jvm will create a seperate new object by executing public no-arg constructor on that 
+object JVM will call readExternal() method.
+
+note:Every Externalizable class should compusory contains public no-arg constructor otherwise we will get RuntimeExcepion saying "InvaidClassException" .
+
+***************serialVersionUID(1.1v)*********************
+=>To perform Serialization & Deserialization internally JVM will use a unique identifier , which is nothing but serialVersionUID .
+=>At the time of serialization JVM will save serialVersionUID with object.
+=>At the time of Deserialization JVM will compare serialVersionUID and if it is matched then only object will be Deserialized otherwise we will get 
+RuntimeException saying "InvalidClassException".
+=>serialVersionUID is a unique identifier that is used in the serialization and deserialization process in Java to verify that a serialized object is 
+compatible with the class that is deserializing it. It is a part of the Serializable interface.
+
+syntax: private static final long serialVersionUID = 1L;
+
+=>If we not explicitly declared serialVersionUID, then JVM generates a based on:Class name,Fields,Methods,Class structure so Even small changes to the class
+different serialVersionUID will generate..
+
